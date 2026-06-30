@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piedra, Papel o Tijera IA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1>🧠 Piedra, Papel o Tijera IA</h1>
+
+<div class="card">
+<label><strong>URL del modelo de Teachable Machine</strong></label>
+<div class="row">
+<input id="modelUrl" placeholder="https://teachablemachine.withgoogle.com/models/.../">
+<button id="loadBtn">Cargar modelo</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Estado</h2>
+<p id="status">⚪ Modelo no cargado.</p>
+</div>
+
+<div class="card">
+<h2>Cámara</h2>
+<div id="webcam-placeholder">La cámara aparecerá en la versión 0.2.</div>
+</div>
+
+<div class="card">
+<h2>Reconocimiento</h2>
+<p id="prediction">Esperando...</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
