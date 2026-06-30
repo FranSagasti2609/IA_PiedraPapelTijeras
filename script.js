@@ -1,29 +1,48 @@
-const webcam = document.getElementById("webcam");
+let model,webcam,maxPredictions;
 
-const status = document.getElementById("status");
+const status=document.getElementById("status");
+const prediction=document.getElementById("prediction");
+const confidence=document.getElementById("confidence");
 
-const startButton = document.getElementById("startCamera");
+document.getElementById("btnLoad").addEventListener("click",init);
 
-startButton.addEventListener("click", iniciarCamara);
-
-async function iniciarCamara(){
+async function init(){
 
     try{
 
-        status.textContent = "🟡 Solicitando permisos...";
+        let URL=document.getElementById("modelURL").value.trim();
 
-        const stream = await navigator.mediaDevices.getUserMedia({
+        if(URL===""){
+            status.textContent="🔴 Ingresa una URL.";
+            return;
+        }
 
-            video:true,
+        if(!URL.endsWith("/")) URL+="/";
 
-            audio:false
+        status.textContent="🟡 Cargando modelo...";
 
-        });
+        const modelURL=URL+"model.json";
+        const metadataURL=URL+"metadata.json";
 
-        webcam.srcObject = stream;
-        startButton.disabled = true;
-        startButton.textContent = "Cámara iniciada";
-        status.textContent = "🟢 Cámara iniciada correctamente.";
+        model=await tmImage.load(modelURL,metadataURL);
+
+        maxPredictions=model.getTotalClasses();
+
+        status.textContent="🟡 Iniciando cámara...";
+
+        webcam=new tmImage.Webcam(400,300,true);
+
+        await webcam.setup();
+
+        await webcam.play();
+
+        window.requestAnimationFrame(loop);
+
+        const container=document.getElementById("webcam-container");
+        container.innerHTML="";
+        container.appendChild(webcam.canvas);
+
+        status.textContent="🟢 Modelo y cámara listos.";
 
     }
 
@@ -31,8 +50,30 @@ async function iniciarCamara(){
 
         console.error(error);
 
-        status.textContent = "🔴 No fue posible acceder a la cámara.";
+        status.textContent="🔴 Error: "+error.message;
 
     }
+
+}
+
+async function loop(){
+
+    webcam.update();
+
+    await predict();
+
+    window.requestAnimationFrame(loop);
+
+}
+
+async function predict(){
+
+    const predictionArray=await model.predict(webcam.canvas);
+
+    predictionArray.sort((a,b)=>b.probability-a.probability);
+
+    prediction.textContent=predictionArray[0].className;
+
+    confidence.textContent=(predictionArray[0].probability*100).toFixed(1)+" %";
 
 }

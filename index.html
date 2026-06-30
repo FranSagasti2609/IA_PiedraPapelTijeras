@@ -3,49 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Piedra, Papel o Tijera IA</title>
+<title>PPT IA v0.3.1</title>
 <link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
 </head>
 <body>
+
 <div class="container">
+
 <h1>🧠 Piedra, Papel o Tijera IA</h1>
 
 <div class="card">
-<label><strong>URL del modelo de Teachable Machine</strong></label>
+<h2>Modelo</h2>
+
 <div class="row">
-<input id="modelUrl" placeholder="https://teachablemachine.withgoogle.com/models/.../">
-<button id="loadBtn">Cargar modelo</button>
-</div>
+<input id="modelURL" placeholder="https://teachablemachine.withgoogle.com/models/XXXXX/">
+<button id="btnLoad">Cargar modelo</button>
 </div>
 
-<div class="card">
-<h2>Estado</h2>
-<p id="status">⚪ Modelo no cargado.</p>
+<p id="status">⚪ Esperando...</p>
+
 </div>
 
 <div class="card">
 
-    <h2>📷 Cámara</h2>
+<h2>📷 Cámara</h2>
 
-    <video id="webcam" autoplay playsinline></video>
-
-    <div class="camera-controls">
-
-        <button id="startCamera">
-            Iniciar cámara
-        </button>
-
-    </div>
+<div id="webcam-container"></div>
 
 </div>
 
 <div class="card">
-<h2>Reconocimiento</h2>
-<p id="prediction">Esperando...</p>
+
+<h2>Clasificador</h2>
+
+<h1 id="prediction">---</h1>
+
+<p id="confidence">0 %</p>
+
 </div>
 
-
+</div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
